@@ -1,0 +1,539 @@
+{
+  "info": {
+    "_postman_id": "7b9c4e7a-4d5e-4f8a-b4a9-6f7f8c9e2b3d",
+    "name": "Bry API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection for testing the Bry Tecnologia Fullstack PHP/Angular API"
+  },
+  "item": [
+    {
+      "name": "Companies",
+      "item": [
+        {
+          "name": "Get All Companies",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/api/companies",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["api", "companies"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Company by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/api/companies/{{id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["api", "companies", "{{id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Company",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"TechCorp\",\n  \"cnpj\": \"12345678901234\",\n  \"address\": \"123 Business St, City\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost/api/companies",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["api", "companies"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Company",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"TechCorp Updated\",\n  \"cnpj\": \"12345678901234\",\n  \"address\": \"456 Business St, City\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost/api/companies/{{id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["api", "companies", "{{id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Company",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/api/companies/{{id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["api", "companies", "{{id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "Get All Employees",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/api/employees",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["api", "employees"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Employee by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/api/employees/{{id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["api", "employees", "{{id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "login",
+                  "value": "john_doe",
+                  "type": "text"
+                },
+                {
+                  "key": "name",
+                  "value": "John Doe",
+                  "type": "text"
+                },
+                {
+                  "key": "cpf",
+                  "value": "12345678901",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "john.doe@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "address",
+                  "value": "789 Worker St, City",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "password123",
+                  "type": "text"
+                },
+                {
+                  "key": "company_ids[]",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "company_ids[]",
+                  "value": "2",
+                  "type": "text"
+                },
+                {
+                  "key": "document",
+                  "type": "file",
+                  "src": "/path/to/test.pdf",
+                  "description": "Upload a PDF or JPG file"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost/api/employees",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["api", "employees"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Employee",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "login",
+                  "value": "john_doe_updated",
+                  "type": "text"
+                },
+                {
+                  "key": "name",
+                  "value": "John Doe Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "cpf",
+                  "value": "12345678901",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "john.doe.updated@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "address",
+                  "value": "789 Worker St, City Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "newpassword123",
+                  "type": "text"
+                },
+                {
+                  "key": "company_ids[]",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "company_ids[]",
+                  "value": "3",
+                  "type": "text"
+                },
+                {
+                  "key": "document",
+                  "type": "file",
+                  "src": "/path/to/test_updated.pdf",
+                  "description": "Upload a PDF or JPG file"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost/api/employees/{{id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["api", "employees", "{{id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Employee",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/api/employees/{{id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["api", "employees", "{{id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Clients",
+      "item": [
+        {
+          "name": "Get All Clients",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/api/clients",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["api", "clients"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Client by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/api/clients/{{id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["api", "clients", "{{id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Client",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "login",
+                  "value": "jane_doe",
+                  "type": "text"
+                },
+                {
+                  "key": "name",
+                  "value": "Jane Doe",
+                  "type": "text"
+                },
+                {
+                  "key": "cpf",
+                  "value": "98765432109",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "jane.doe@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "address",
+                  "value": "456 Client St, City",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "password123",
+                  "type": "text"
+                },
+                {
+                  "key": "company_ids[]",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "company_ids[]",
+                  "value": "2",
+                  "type": "text"
+                },
+                {
+                  "key": "document",
+                  "type": "file",
+                  "src": "/path/to/test.pdf",
+                  "description": "Upload a PDF or JPG file"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost/api/clients",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["api", "clients"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Client",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "login",
+                  "value": "jane_doe_updated",
+                  "type": "text"
+                },
+                {
+                  "key": "name",
+                  "value": "Jane Doe Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "cpf",
+                  "value": "98765432109",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "jane.doe.updated@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "address",
+                  "value": "456 Client St, City Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "newpassword123",
+                  "type": "text"
+                },
+                {
+                  "key": "company_ids[]",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "company_ids[]",
+                  "value": "3",
+                  "type": "text"
+                },
+                {
+                  "key": "document",
+                  "type": "file",
+                  "src": "/path/to/test_updated.pdf",
+                  "description": "Upload a PDF or JPG file"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost/api/clients/{{id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["api", "clients", "{{id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Client",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/api/clients/{{id}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["api", "clients", "{{id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "id",
+      "value": "1",
+      "description": "ID for testing specific resource endpoints"
+    }
+  ]
+}

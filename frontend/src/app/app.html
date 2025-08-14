@@ -1,0 +1,177 @@
+<!-- Header com navegação -->
+<header class="bg-gradient-to-r from-blue-600 to-blue-800 shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center py-6">
+      <!-- Logo/Title -->
+      <div class="flex items-center">
+        <h1 class="text-3xl font-bold text-white">{{title}}</h1>
+        <span class="ml-3 text-blue-200 text-sm font-medium">Sistema de Gerenciamento</span>
+      </div>
+      
+      <!-- Navigation Menu -->
+      <nav class="hidden md:flex space-x-8">
+        <a routerLink="/companies" 
+           routerLinkActive="bg-blue-700 text-white" 
+           class="px-4 py-2 rounded-lg text-blue-100 hover:bg-blue-700 hover:text-white transition-all duration-200 flex items-center space-x-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+          </svg>
+          <span>Empresas</span>
+        </a>
+        
+        <a routerLink="/employees" 
+           routerLinkActive="bg-blue-700 text-white" 
+           class="px-4 py-2 rounded-lg text-blue-100 hover:bg-blue-700 hover:text-white transition-all duration-200 flex items-center space-x-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-2.239"></path>
+          </svg>
+          <span>Funcionários</span>
+        </a>
+        
+        <a routerLink="/clients" 
+           routerLinkActive="bg-blue-700 text-white" 
+           class="px-4 py-2 rounded-lg text-blue-100 hover:bg-blue-700 hover:text-white transition-all duration-200 flex items-center space-x-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+          </svg>
+          <span>Clientes</span>
+        </a>
+      </nav>
+      
+      <!-- Mobile menu button -->
+      <div class="md:hidden">
+        <button type="button" class="text-blue-200 hover:text-white focus:outline-none focus:text-white transition duration-150 ease-in-out" (click)="toggleMobileMenu()">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Navigation Menu -->
+    <div class="md:hidden pb-4" [class.hidden]="!mobileMenuOpen">
+      <div class="space-y-2">
+        <a routerLink="/companies" 
+           routerLinkActive="bg-blue-700 text-white" 
+           class="block px-4 py-3 rounded-lg text-blue-100 hover:bg-blue-700 hover:text-white transition-all duration-200"
+           (click)="closeMobileMenu()">
+          Empresas
+        </a>
+        <a routerLink="/employees" 
+           routerLinkActive="bg-blue-700 text-white" 
+           class="block px-4 py-3 rounded-lg text-blue-100 hover:bg-blue-700 hover:text-white transition-all duration-200"
+           (click)="closeMobileMenu()">
+          Funcionários
+        </a>
+        <a routerLink="/clients" 
+           routerLinkActive="bg-blue-700 text-white" 
+           class="block px-4 py-3 rounded-lg text-blue-100 hover:bg-blue-700 hover:text-white transition-all duration-200"
+           (click)="closeMobileMenu()">
+          Clientes
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content Area -->
+<main class="min-h-screen bg-gray-50">
+  <!-- Breadcrumb -->
+  <div class="bg-white shadow-sm border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <nav class="flex" aria-label="Breadcrumb">
+        <ol class="flex items-center space-x-2">
+          <li>
+            <a routerLink="/" class="text-gray-500 hover:text-gray-700 transition-colors duration-200">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <div class="flex items-center">
+              <svg class="flex-shrink-0 w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+              </svg>
+              <span class="ml-2 text-sm font-medium text-gray-700">Página Atual</span>
+            </div>
+          </li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Content Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Welcome Card (shown only on home route) -->
+    <div class="mb-8" *ngIf="showWelcomeCard">
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-8">
+          <h2 class="text-3xl font-bold text-white mb-2">Bem-vindo ao Sistema {{title}}</h2>
+          <p class="text-blue-100 text-lg">Gerencie suas empresas, funcionários e clientes de forma eficiente</p>
+        </div>
+        <div class="px-6 py-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="text-center">
+              <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-gray-900 mb-2">Empresas</h3>
+              <p class="text-gray-600 text-sm">Cadastre e gerencie informações das empresas</p>
+              <a routerLink="/companies" class="inline-block mt-3 text-blue-600 hover:text-blue-700 font-medium">
+                Acessar →
+              </a>
+            </div>
+            <div class="text-center">
+              <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-2.239"></path>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-gray-900 mb-2">Funcionários</h3>
+              <p class="text-gray-600 text-sm">Controle o cadastro de funcionários</p>
+              <a routerLink="/employees" class="inline-block mt-3 text-green-600 hover:text-green-700 font-medium">
+                Acessar →
+              </a>
+            </div>
+            <div class="text-center">
+              <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-gray-900 mb-2">Clientes</h3>
+              <p class="text-gray-600 text-sm">Gerencie informações dos clientes</p>
+              <a routerLink="/clients" class="inline-block mt-3 text-purple-600 hover:text-purple-700 font-medium">
+                Acessar →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Router Outlet - onde os componentes serão renderizados -->
+    <div class="bg-white rounded-lg shadow-sm min-h-96">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-gray-800 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col md:flex-row justify-between items-center">
+      <div class="mb-4 md:mb-0">
+        <p class="text-gray-300">© 2025 Sistema {{title}}. Todos os direitos reservados.</p>
+      </div>
+      <div class="flex space-x-6">
+        <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">Suporte</a>
+        <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">Documentação</a>
+        <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">Contato</a>
+      </div>
+    </div>
+  </div>
+</footer>
