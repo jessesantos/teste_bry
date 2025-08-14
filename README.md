@@ -32,6 +32,7 @@ raiz-do-projeto/
 │   ├── routes/             # Rotas da API
 │   ├── storage/            # Armazenamento de arquivos (documentos)
 │   └── ...
+├── frontend/               # Frontend Angular
 ├── docker-compose.yml      # Configuração do Docker Compose
 ├── php.ini                 # Configuração personalizada do PHP
 └── README.md               # Este arquivo
